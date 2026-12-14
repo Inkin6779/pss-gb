@@ -55,8 +55,8 @@
         const fileName = params.get("file-name");
         const gameDiv = document.getElementById("game");
 
-        // Allow .gba, and .zip (standard GB formats)
-        const VALID_EXTS = [".gb", ".zip"];
+        // Allow .sfc, .smc, and .zip (standard SNES formats)
+        const VALID_EXTS = [".sfc", ".smc", ".zip"];
 
         function isValidRom(name) {
             if (!name) return false;
@@ -97,10 +97,10 @@
         function showUploadPrompt(errorMessage = "") {
             gameDiv.innerHTML = `
                 <div id="upload-prompt">
-                    <h2>Load GBA Game (.gba)</h2>
+                    <h2>Load GameBoy Game (.gb)</h2>
                     ${errorMessage ? `<p class="error-msg">${errorMessage}</p>` : ""}
-                    <p>Select a valid GBA ROM file from your device:</p>
-                    <input type="file" id="rom-picker" accept=".gba,.zip" />
+                    <p>Select a valid GameBoy ROM file from your device:</p>
+                    <input type="file" id="rom-picker" accept=".gb,.zip" />
                 </div>
             `;
 
